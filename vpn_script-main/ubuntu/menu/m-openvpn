@@ -1,0 +1,33 @@
+#!/bin/bash
+# OPENVPN menu — UDP/TCP 1194, login = SSH accounts (menu -> 01)
+[ -f /usr/local/lib/vpn_script/common.sh ] && source /usr/local/lib/vpn_script/common.sh
+SETUP=/usr/local/sbin/openvpn-setup
+REPO="${VPN_REPO:-https://raw.githubusercontent.com/stanlley-locke/vpn_script/main/}"
+clear
+echo -e "\033[1;93m┌───────────────────────────────────────┐\033[0m"
+echo -e "                OPENVPN MENU"
+echo -e "\033[1;93m└───────────────────────────────────────┘\033[0m"
+echo ""
+echo " [1] Install / repair OpenVPN"
+echo " [2] Status"
+echo " [3] Show profile download link"
+echo " [4] Rebuild profiles (after domain change)"
+echo " [5] Reset (delete CA + rebuild)"
+echo " [0] Back"
+echo ""
+read -p " Select: " o
+fetch() { [[ -x $SETUP ]] || { wget -qO "$SETUP" "${REPO}scripts/openvpn-setup.sh" && chmod +x "$SETUP"; }; [[ -x $SETUP ]]; }
+case "$o" in
+1|4) fetch && bash "$SETUP" || echo " cannot get openvpn-setup (check VPN_REPO / network)" ;;
+2) fetch && bash "$SETUP" --status ;;
+3)
+    if [[ -s /root/openvpn-profile-url.txt ]]; then
+        echo " Profile link (keep private):"; cat /root/openvpn-profile-url.txt
+        echo " Files: /root/openvpn-profiles/udp.ovpn  tcp.ovpn"
+        echo " Login: SSH account from  menu -> 01"
+    else echo " Not installed yet. Choose [1]."; fi ;;
+5) fetch && bash "$SETUP" --reset ;;
+*) menu; exit 0 ;;
+esac
+echo ""
+read -n 1 -s -r -p " Press any key to go back" ; menu
