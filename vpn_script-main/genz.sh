@@ -37,7 +37,7 @@ function genz_show_banner() {
     echo -e "${YELLOW}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}"
     echo -e "  Script : ${BLUE}VPN Script${NC} — Multi-protocol Proxy"
     echo -e "  Author : ${GREEN}Armx1337${NC}"
-    echo -e "  Repo   : ${BLUE}github.com/stanlley-locke/vpn_script${NC}"
+    echo -e "  Repo   : ${BLUE}github.com/Err0r32k/test/tree/upload-clean/vpn_script-main${NC}"
     echo -e "${YELLOW}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}"
     echo ""
     echo -e "${OK} Your Architecture Is Supported ( ${green}$(uname -m)${NC} )"
