@@ -7,7 +7,8 @@
 
 set -e
 
-REPO="${VPN_REPO:-https://raw.githubusercontent.com/stanlley-locke/vpn_script/main}"
+REPO="${VPN_REPO:-https://raw.githubusercontent.com/upload-clean/vpn_script-main
+}"
 
 if [[ "${EUID:-$(id -u)}" -ne 0 ]]; then
     echo "Run as root: sudo bash install.sh"
