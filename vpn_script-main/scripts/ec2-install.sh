@@ -12,7 +12,7 @@ set -e
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 LOCAL_GENZ="${SCRIPT_DIR}/../genz.sh"
-REPO="${VPN_REPO:-https://raw.githubusercontent.com/Err0r32k/test/tree/upload-clean/vpn_script-main/}"
+REPO="${VPN_REPO:-https://raw.githubusercontent.com/Err0r32k/test/upload-clean/vpn_script-main/}"
 ENV_DEST="/root/vpn_script.env"
 
 if [[ "${EUID:-$(id -u)}" -ne 0 ]]; then
